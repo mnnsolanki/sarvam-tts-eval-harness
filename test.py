@@ -10,8 +10,9 @@ client = SarvamAI(api_subscription_key=os.environ["API_KEY"], timeout=90)
 
 try:
     response = client.text_to_speech.convert(
-        text="<happy>You came back! [LAUGH] I knew you would.",
-        language_code="en-IN",
+        # text="<happy>You came back! [LAUGH] [CRY] I knew you would.",
+        text="<lust>આજે બધું પૂરું થઈ ગયું. [SIGH] <whisper>હવે આગળ શું કરવું?",
+        language_code="gu-IN",
         model="bulbul:v4-pro",
         speaker="aparna_en_companion",
     )
