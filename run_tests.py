@@ -430,7 +430,7 @@ REPORT_HTML = r"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bulbul v4 Pro listening comparison</title>
+  <title>Latest TTS model listening comparison</title>
   <style>
     :root {
       --bg: #f4f1ea;
@@ -504,7 +504,7 @@ REPORT_HTML = r"""<!DOCTYPE html>
 </head>
 <body>
   <header>
-    <h1>Bulbul v4 Pro listening comparison</h1>
+    <h1>Latest TTS model listening comparison</h1>
     <p class="lead">Play clips side by side and compare the variants in each row.</p>
     <div class="toolbar">
       <label>Language
