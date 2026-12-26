@@ -1,9 +1,10 @@
-# Entry point for the TTS evaluation harness.
-# Same options as run_tests.py, for example:
-#   uv run python main.py --dummy
+# Entry point for the expressive TTS evaluation harness.
+# Examples:
+#   uv run python main.py --dummy --limit 3
 #   uv run python main.py --limit 1
+#   uv run python main.py --dimension D2
 
-from run_tests import main
+from eval_harness import main
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

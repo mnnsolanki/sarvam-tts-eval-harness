@@ -1,7 +1,7 @@
 [project]
 name = "sarvam-tts-eval-harness"
 version = "0.1.0"
-description = "Add your description here"
+description = "Listening evaluation harness for Sarvam bulbul:v4-pro"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

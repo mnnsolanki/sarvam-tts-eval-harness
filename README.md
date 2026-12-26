@@ -1,50 +1,69 @@
 # sarvam-tts-eval-harness
 
-A small Python harness for comparing Sarvam **bulbul:v4-pro** clips in English, Hindi and Gujarati. It saves `.wav` files and builds a local HTML page where you can play the clips side by side.
+Evaluation harness for Sarvam **bulbul:v4-pro**. It generates clips across five listening dimensions, logs warnings and request IDs, and writes a CSV for review.
+
+The earlier side-by-side listening page is still available through `run_tests.py`.
+
+## Dimensions
+
+- **D1 Emotion** — same sentence, different emotion tags
+- **D2 Hard parts** — dates, phones, prices, OTPs, names, abbreviations
+- **D3 Language** — native script, romanized script, and code-mix
+- **D4 Voices** — same emotion, different speaker styles
+- **D5 Sounds** — laugh, sigh, cry, cough, including emotion + sound combinations
 
 ## Setup
-
-1. Install [uv](https://docs.astral.sh/uv/) if needed.
-2. From this folder:
 
 ```bash
 uv sync
 ```
 
-3. Put your Sarvam key in `.env`:
+Put your key in `.env`. The evaluation harness prefers `SARVAM_API_KEY` and also accepts `API_KEY`. The older `run_tests.py` page still reads `API_KEY`.
 
 ```bash
-API_KEY="your_sarvam_api_key"
+SARVAM_API_KEY="your_sarvam_api_key"
 ```
 
-## Run
+## Run the evaluation harness
 
-Check the listening page with silent dummy audio (no API calls):
+`python main.py` accepts the same options as `eval_harness.py`.
+
+Offline check with silent audio:
 
 ```bash
-uv run python run_tests.py --dummy
+uv run python eval_harness.py --dummy --limit 3
 ```
 
-Generate one real clip as an access check:
+One real clip:
 
 ```bash
-uv run python run_tests.py --limit 1
+uv run python eval_harness.py --limit 1
 ```
 
-Generate every clip, then open `outputs/report.html` by double-clicking it:
+Full run:
+
+```bash
+uv run python eval_harness.py
+```
+
+Useful options:
+
+- `--dimension D1` — run one dimension (`D1` to `D5`)
+- `--only-critical` — only items marked for extra takes
+- `--takes 1` / `--critical-takes 3`
+- `--limit 1` — generate only the first N clips
+- `--force` — regenerate existing clips
+- `--list` — print selected test IDs
+- `--dummy` — skip the API
+
+Outputs go to `eval_outputs/audio/`, `eval_outputs/results.csv`, and `eval_outputs/results.json`. The CSV includes dimension, test_id, input_text, emotion, sound_tag, language, voice, audio_path, warnings, notes, take, status, request_id, and error. The API key is never written to those files.
+
+After a full run, open `eval_outputs/presentation.html` to play the key clips while recording. Keep that file next to `eval_outputs/audio/`. Generated audio and reports stay local and are gitignored.
+
+## Older listening comparison
 
 ```bash
 uv run python run_tests.py
 ```
 
-Useful options:
-
-- `--only A` — run one group (`A` to `E`)
-- `--limit 1` — generate only the first N clips
-- `--takes 3` — several takes per test, saved and shown separately
-- `--force` — regenerate clips even if matching files already exist
-- `--dummy` — skip the API and write silent wav files
-
-`python main.py` accepts the same options.
-
-Clips are saved as `outputs/<id>.wav`. Results go to `outputs/results.json`. The page never includes the API key.
+Then open `outputs/report.html`.

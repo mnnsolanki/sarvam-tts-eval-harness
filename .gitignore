@@ -151,6 +151,7 @@ activemq-data/
 
 # Generated TTS clips and reports
 outputs/
+eval_outputs/
 output.wav
 
 # Environments
